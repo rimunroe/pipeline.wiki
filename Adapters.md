@@ -3,6 +3,14 @@ App.createAdapter(name, options)
 ```
 
 ```coffee
+Pantry.createApp()
+
+Pantry.createStore 'crackers', 
+  API: 
+    getPrice: -> @get('price')
+  actions: 
+    newCrackersPrice: -> @update('price', @action.price)
+      
 App.createAdapter('crackersAdapter', 
  
   syncCrackerPrice: -> 
@@ -13,7 +21,6 @@ App.createAdapter('crackersAdapter',
       success: @actions.crackers.priceSynced
       error: (xhr, error) -> 
         @actions.crackers.priceSyncError(error)
-
 
   stores: 
     'crackers': -> 
