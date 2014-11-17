@@ -12,7 +12,7 @@ Blog.createStore('location',
 
   API: 
     getPage: -> @get('page')
-    getId: -> @get('id)
+    getId: -> @get('id')
       
   actions: 
     goHome: ->
