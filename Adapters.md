@@ -11,7 +11,7 @@ Pantry.createStore 'crackers',
   actions: 
     newCrackersPrice: -> @update('price', @action.price)
       
-App.createAdapter('crackersAdapter', 
+Pantry.createAdapter('crackersAdapter', 
  
   syncCrackerPrice: -> 
     $.ajax
