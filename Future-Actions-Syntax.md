@@ -1,0 +1,46 @@
+## Problem Statement
+
+Packaging action data onto an object provides 'named arugments' but leads to a bunch of boilerplate whenever you want to process an action as you peel the arguments back off.  
+
+Actions that do not pass data (somewhat an anti pattern, but not unreasonable) are ridiculous as they have no payload. 
+
+Trying to use the packager function as syntactic validation is cumbersome and unpredictable.  
+
+## Proposal #1 (Will)
+
+* Action args are simply positional arguments passed straight from the action caller to the action callbacks.  
+
+* createAction (or equivalent) declarations are only required if multiple stores listen to the same action.  
+
+* createAction's function is simply a validation function on the syntactic correctness of the passed arguments. It is therefore basically argTypes to React's propTypes.  
+
+```coffee
+app.create.store 'foos', 
+  stores: ['bars']
+  actions: 
+    'foo.create': (fooData) -> 
+      @update(fooData.id, fooData)
+    'bar.setBarId': (barId) -> 
+      @update(fooId: @stores.bar.getDefaultFooId())
+
+app.create.store 'bars', 
+  actions: 
+    'bar.setBarId': (barId) -> @update(barId: barId)
+
+app.create.action 'bar.setBarId', (barId) -> 
+  @isNumber(barId)
+```
+
+given these stores and actions: 
+
+```coffee
+app.foo.create(id: 12, baz: 42) # fires action
+
+app.foo.create(id: null) # still fires action
+
+app.bar.setBarId(12) # fires action
+
+app.bar.setBarId(null) # doesn't fire action, logs an error
+```
+
+
