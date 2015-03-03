@@ -34,13 +34,13 @@ app.create.action 'bar.setBarId', (barId) ->
 given these stores and actions: 
 
 ```coffee
-app.foo.create(id: 12, baz: 42) # fires action
+app.actions.foo.create(id: 12, baz: 42) # fires action
 
-app.foo.create(id: null) # still fires action
+app.actions.foo.create(id: null) # still fires action
 
-app.bar.setBarId(12) # fires action
+app.actions.bar.setBarId(12) # fires action
 
-app.bar.setBarId(null) # doesn't fire action, logs an error
+app.actions.bar.setBarId(null) # doesn't fire action, logs an error
 ```
 
 
