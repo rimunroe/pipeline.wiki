@@ -20,14 +20,14 @@ app.create.store 'foos',
   actions: 
     'foo.create': (fooData) -> 
       @update(fooData.id, fooData)
-    'bar.setBarId': (barId) -> 
+    'bar.setId': (barId) -> 
       @update(fooId: @stores.bar.getDefaultFooId())
 
 app.create.store 'bars', 
   actions: 
-    'bar.setBarId': (barId) -> @update(barId: barId)
+    'bar.setId': (barId) -> @update(barId: barId)
 
-app.create.action 'bar.setBarId', (barId) -> 
+app.create.action 'bar.setId', (barId) -> 
   @isNumber(barId)
 ```
 
@@ -42,5 +42,21 @@ app.actions.bar.setBarId(12) # fires action
 
 app.actions.bar.setBarId(null) # doesn't fire action, logs an error
 ```
+
+### Other Ideas
+
+* importing namespaces onto views would be nice.  
+
+```coffee
+app.create.view 'list', 
+  stores: ['bar']
+  actions: ['bar']
+  render: -> 
+    @actions.bar.setId()
+    @bar.setId()
+    @stores.bar.getId()
+    @bar.getId()
+```
+
 
 
