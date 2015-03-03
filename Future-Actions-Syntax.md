@@ -45,7 +45,7 @@ app.actions.bar.setBarId(null) # doesn't fire action, logs an error
 
 ### Other Ideas
 
-* importing namespaces onto views would be nice.  
+* importing namespaces onto views would be nice.  Not sure what to do about collisions.  
 
 ```coffee
 app.create.view 'list', 
